@@ -25,10 +25,11 @@ object UpdateChecker {
 
     private val executor = Executors.newSingleThreadExecutor()
 
-    fun checkIfNeeded(context: Context, onResult: (UpdateInfo?) -> Unit) {
+    // force = true なら、間隔に関係なく毎回確認する（アプリのメイン画面から）
+    fun checkIfNeeded(context: Context, force: Boolean = false, onResult: (UpdateInfo?) -> Unit) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val now = System.currentTimeMillis()
-        if (now - prefs.getLong(KEY_CHECKED, 0) < CACHE_DURATION_MS) {
+        if (!force && now - prefs.getLong(KEY_CHECKED, 0) < CACHE_DURATION_MS) {
             onResult(newer(prefs.getInt(KEY_LATEST, 0)))
             return
         }

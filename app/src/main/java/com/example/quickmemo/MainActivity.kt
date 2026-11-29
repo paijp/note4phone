@@ -48,7 +48,21 @@ class MainActivity : AppCompatActivity() {
             ActivityCompat.requestPermissions(this, missing.toTypedArray(), NOTIFICATION_PERMISSION_CODE)
         }
     }
-    override fun onResume() { super.onResume(); updateUI() }
+    override fun onResume() {
+        super.onResume()
+        updateUI()
+        // この画面を開くたびに、更新があるか確認する（デバッグ中にすぐ新しい版を入れられるように）
+        UpdateChecker.checkIfNeeded(this, force = true) { info ->
+            DebugLog.d("update check: latest=${info?.versionCode ?: "none"} current=${BuildConfig.VERSION_CODE}")
+            if (info != null && !isFinishing) {
+                android.app.AlertDialog.Builder(this)
+                    .setTitle(getString(R.string.update_available, info.versionName))
+                    .setPositiveButton(getString(R.string.btn_update)) { _, _ -> UpdateChecker.openDownload(this, info) }
+                    .setNegativeButton(getString(R.string.btn_cancel), null)
+                    .show()
+            }
+        }
+    }
     private fun startMemoService() {
         ContextCompat.startForegroundService(this, Intent(this, MemoNotificationService::class.java))
         Toast.makeText(this, getString(R.string.msg_enabled), Toast.LENGTH_SHORT).show()
