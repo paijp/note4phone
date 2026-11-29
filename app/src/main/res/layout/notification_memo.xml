@@ -5,9 +5,8 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:gravity="center_vertical"
-    android:background="?android:attr/selectableItemBackground"
-    android:padding="12dp"
-    android:clickable="true">
+    android:padding="12dp">
+    <!-- ここをクリックできる部品にすると、タップがここで止まり、通知のタップ（ロック画面の上で開く）が働かない -->
 
     <ImageView
         android:layout_width="20dp"
