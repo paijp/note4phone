@@ -1,16 +1,18 @@
 plugins {
     id 'com.android.application'
-    id 'kotlin-android'
+    id 'org.jetbrains.kotlin.android'
 }
 
 android {
-    namespace "jp.pai.callrectest"
-    compileSdk 33
+    // コードは QuickMemo（com.example.quickmemo）から取り込んだもの。
+    // アプリの ID は以前の通話録音テストのまま（入っているアプリをアプリ内更新で置き換えられるように）
+    namespace 'com.example.quickmemo'
+    compileSdk 34
 
     defaultConfig {
         applicationId "jp.pai.callrectest"
-        minSdk 26          // Android 8.0 (KEYoneの最終OS)
-        targetSdk 33
+        minSdk 26          // Android 8.0（KEYone は 8.1）
+        targetSdk 34
         // CI の実行番号をそのままバージョンにする（更新チェックで比較する）
         versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
         versionName "1.0." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
@@ -38,16 +40,18 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     kotlinOptions {
-        jvmTarget = '1.8'
+        jvmTarget = '17'
     }
 }
 
 dependencies {
-    implementation 'androidx.core:core-ktx:1.9.0'
+    implementation 'androidx.core:core-ktx:1.12.0'
     implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.11.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 }

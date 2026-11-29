@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#1A1A2E">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="8dp" android:paddingVertical="12dp">
+        <ImageButton android:id="@+id/btnBack" android:layout_width="44dp" android:layout_height="44dp"
+            android:src="@drawable/ic_back" android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:scaleType="center" android:contentDescription="Back" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="@string/app_name" android:textColor="#5DCAA5" android:textSize="13sp"
+            android:textStyle="bold" android:layout_marginStart="4dp" android:maxLines="2" android:ellipsize="end" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="16dp" android:paddingBottom="8dp">
+        <EditText android:id="@+id/memoInput" android:layout_width="0dp" android:layout_height="48dp"
+            android:layout_weight="1" android:background="@drawable/bg_memo_input"
+            android:hint="@string/memo_hint" android:textColorHint="#666666" android:textColor="#E0E0E0"
+            android:textSize="15sp" android:paddingHorizontal="14dp" android:inputType="text"
+            android:imeOptions="actionDone" android:singleLine="true" android:maxLines="1" />
+        <Button android:id="@+id/btnSave" android:layout_width="wrap_content" android:layout_height="48dp"
+            android:text="@string/btn_save" android:textColor="#1A1A2E" android:textSize="14sp"
+            android:textAllCaps="false" android:backgroundTint="#5DCAA5" android:layout_marginStart="8dp"
+            android:minWidth="72dp" android:paddingHorizontal="16dp" />
+    </LinearLayout>
+
+    <!-- 音声入力と、メモをまとめてコピー（Claude のチャットに貼る用） -->
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="16dp" android:paddingBottom="8dp">
+        <Button android:id="@+id/btnVoice" android:layout_width="wrap_content" android:layout_height="44dp"
+            android:text="@string/btn_voice" android:textColor="#1A1A2E" android:textSize="14sp"
+            android:textAllCaps="false" android:backgroundTint="#E0B65D" android:paddingHorizontal="16dp" />
+        <TextView android:id="@+id/voiceStatus" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:textColor="#AAAAAA" android:textSize="13sp"
+            android:layout_marginHorizontal="8dp" android:maxLines="2" android:ellipsize="end" />
+        <Button android:id="@+id/btnCopyAll" android:layout_width="wrap_content" android:layout_height="44dp"
+            android:text="@string/btn_copy_all" android:textColor="#E0E0E0" android:textSize="14sp"
+            android:textAllCaps="false" android:backgroundTint="#3A3A5E" android:paddingHorizontal="12dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingHorizontal="16dp" android:paddingBottom="10dp">
+        <HorizontalScrollView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:scrollbars="none">
+            <LinearLayout android:id="@+id/keywordContainer" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:orientation="horizontal" />
+        </HorizontalScrollView>
+        <ImageButton android:id="@+id/btnEditKeywords" android:layout_width="36dp" android:layout_height="36dp"
+            android:src="@drawable/ic_edit" android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:scaleType="center" android:contentDescription="Edit keywords"
+            android:layout_marginStart="4dp" android:visibility="gone" />
+    </LinearLayout>
+
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:background="#2A2A3E" android:layout_marginHorizontal="16dp" />
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout android:id="@+id/listContainer" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical"
+                android:paddingHorizontal="16dp" android:paddingTop="8dp" android:paddingBottom="8dp" />
+
+            <!-- Update banner (hidden by default) -->
+            <include layout="@layout/update_banner" />
+
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:background="#2A2A3E" android:layout_marginHorizontal="16dp" />
+
+            <com.example.quickmemo.CompactCalendarView android:id="@+id/calendarView"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="8dp" android:layout_marginBottom="8dp" />
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

@@ -1,4 +1,4 @@
-package jp.pai.callrectest
+package com.example.quickmemo
 
 import android.app.Activity
 import android.app.AlertDialog
@@ -13,13 +13,13 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * アプリ一覧から起動する更新確認画面。
+ * メモ画面の更新バナーから開く、更新の確認とインストールの画面。
  * rel/version.txt の versionCode が自分より新しければ、確認のうえ rel/CallRecTest.apk を取得してインストールする。
  */
 class UpdateActivity : Activity() {
 
     companion object {
-        const val BASE_URL = "https://raw.githubusercontent.com/paijp/note4phone/main/rel/"
+        const val BASE_URL = UpdateChecker.BASE_URL
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

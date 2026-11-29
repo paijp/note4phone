@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pick up phone→notice notification→respond→forget why you picked it up - solved</string>
+    <string name="tile_label">Quick Memo</string>
+    <string name="notif_locked">Write down what you were about to do first!</string>
+    <string name="notif_unlocked_count">Things to do: %d item(s)</string>
+    <string name="notif_unlocked_empty">Add a memo</string>
+    <string name="memo_hint">What were you about to do?</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_undo">Undo</string>
+    <string name="btn_update">Update</string>
+    <string name="btn_update_details">View details</string>
+    <string name="update_available">New version %s is available</string>
+    <string name="no_memos">No memos yet</string>
+    <string name="other_items">Other %d item(s)</string>
+    <string name="deleted">Deleted</string>
+    <string name="keywords_changed">Keywords changed</string>
+    <string name="undone">Undone</string>
+    <string name="title_quick_memo">Quick Memo</string>
+    <string name="status_active">Lock screen memo is active</string>
+    <string name="status_inactive">Lock screen memo is inactive</string>
+    <string name="btn_enable">Enable lock screen memo</string>
+    <string name="btn_disable">Disable lock screen memo</string>
+    <string name="msg_enabled">Memo notification enabled</string>
+    <string name="msg_disabled">Memo notification disabled</string>
+    <string name="msg_notif_granted">Notification permission granted</string>
+    <string name="msg_notif_required">Notification permission is required</string>
+    <string name="desc_main">Take notes directly from your lock screen.\nEnable the persistent notification below.</string>
+    <string name="tip_tile">Tip: Add the Quick Memo tile to your Quick Settings panel for faster access.</string>
+    <string name="keyword_edit_title">Edit keywords</string>
+    <string name="keyword_edit_hint">Comma separated (e.g. phone, buy, call)</string>
+    <string name="btn_voice">🎤 Voice</string>
+    <string name="btn_copy_all">Copy all</string>
+    <string name="voice_listening">Listening… speak now</string>
+    <string name="voice_no_permission">Open the app and allow the microphone first</string>
+    <string name="voice_unavailable">Speech recognition is not available</string>
+    <string name="voice_error">Recognition error: %s</string>
+    <string name="copied_all">Copied %d memos</string>
+</resources>

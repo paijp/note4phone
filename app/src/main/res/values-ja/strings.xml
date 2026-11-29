@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">スマホを持つ→通知に気づく→対応→なんでスマホを取ったか忘れる-を解消</string>
+    <string name="tile_label">Quick Memo</string>
+    <string name="notif_locked">やろうとしたことを先に書いて!</string>
+    <string name="notif_unlocked_count">やろうとしたこと: %d件</string>
+    <string name="notif_unlocked_empty">メモを追加</string>
+    <string name="memo_hint">何をしようとしていた?</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="btn_undo">元に戻す</string>
+    <string name="btn_update">アップデートする</string>
+    <string name="btn_update_details">内容を確認する</string>
+    <string name="update_available">新しいバージョン %s が利用可能です</string>
+    <string name="no_memos">メモはまだありません</string>
+    <string name="other_items">他%d件</string>
+    <string name="deleted">削除しました</string>
+    <string name="keywords_changed">キーワードを変更しました</string>
+    <string name="undone">元に戻しました</string>
+    <string name="title_quick_memo">Quick Memo</string>
+    <string name="status_active">ロック画面メモ: 有効</string>
+    <string name="status_inactive">ロック画面メモ: 無効</string>
+    <string name="btn_enable">ロック画面メモを有効にする</string>
+    <string name="btn_disable">ロック画面メモを無効にする</string>
+    <string name="msg_enabled">メモ通知を有効にしました</string>
+    <string name="msg_disabled">メモ通知を無効にしました</string>
+    <string name="msg_notif_granted">通知の権限が許可されました</string>
+    <string name="msg_notif_required">通知の権限が必要です</string>
+    <string name="desc_main">ロック画面から直接メモを入力できます。
+下のボタンで常駐通知を有効にしてください。</string>
+    <string name="tip_tile">ヒント: クイック設定パネルにQuick Memoタイルを追加すると、さらに素早くアクセスできます。</string>
+    <string name="keyword_edit_title">キーワードの編集</string>
+    <string name="keyword_edit_hint">カンマ区切りで入力 (例: 電話, 買う, 連絡)</string>
+    <string name="btn_voice">🎤 音声</string>
+    <string name="btn_copy_all">まとめてコピー</string>
+    <string name="voice_listening">聞いています…話してください</string>
+    <string name="voice_no_permission">先にアプリを開いて、マイクを許可してください</string>
+    <string name="voice_unavailable">音声認識が使えません</string>
+    <string name="voice_error">認識エラー: %s</string>
+    <string name="copied_all">%d件のメモをコピーしました</string>
+</resources>
