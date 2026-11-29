@@ -21,7 +21,18 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        DebugLog.init(this)
+        DebugLog.d("MainActivity.onCreate")
         setContentView(R.layout.activity_main)
+        findViewById<Button>(R.id.btnCopyLog).setOnClickListener {
+            val cm = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
+            cm.setPrimaryClip(android.content.ClipData.newPlainText("debug log", DebugLog.text(this)))
+            Toast.makeText(this, getString(R.string.log_copied), Toast.LENGTH_SHORT).show()
+        }
+        findViewById<Button>(R.id.btnClearLog).setOnClickListener {
+            DebugLog.clear(this)
+            Toast.makeText(this, getString(R.string.log_cleared), Toast.LENGTH_SHORT).show()
+        }
         statusText = findViewById(R.id.statusText)
         toggleButton = findViewById(R.id.toggleButton)
         toggleButton.setOnClickListener {
@@ -32,6 +43,7 @@ class MainActivity : AppCompatActivity() {
         val need = mutableListOf(Manifest.permission.RECORD_AUDIO)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) need.add(Manifest.permission.POST_NOTIFICATIONS)
         val missing = need.filter { ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED }
+        DebugLog.d("permissions missing=$missing")
         if (missing.isNotEmpty()) {
             ActivityCompat.requestPermissions(this, missing.toTypedArray(), NOTIFICATION_PERMISSION_CODE)
         }

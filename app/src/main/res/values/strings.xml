@@ -37,4 +37,8 @@
     <string name="voice_unavailable">Speech recognition is not available</string>
     <string name="voice_error">Recognition error: %s</string>
     <string name="copied_all">Copied %d memos</string>
+    <string name="btn_copy_log">Copy debug log</string>
+    <string name="btn_clear_log">Clear log</string>
+    <string name="log_copied">Debug log copied</string>
+    <string name="log_cleared">Debug log cleared</string>
 </resources>

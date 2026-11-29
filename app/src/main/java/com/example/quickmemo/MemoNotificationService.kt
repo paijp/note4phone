@@ -193,6 +193,8 @@ class MemoNotificationService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        DebugLog.init(this)
+        DebugLog.d("service: start")
         isRunning = true
         startForeground(NOTIFICATION_ID, buildNotification(this, true))
         return START_STICKY

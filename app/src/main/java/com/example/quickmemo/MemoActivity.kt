@@ -57,6 +57,8 @@ class MemoActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        DebugLog.init(this)
+        DebugLog.d("MemoActivity.onCreate action=${intent?.action}")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true); setTurnScreenOn(true)
         }
@@ -109,8 +111,10 @@ class MemoActivity : AppCompatActivity() {
         super.onResume()
         val km = getSystemService(KEYGUARD_SERVICE) as KeyguardManager
         isLocked = km.isKeyguardLocked
-        btnEditKeywords.visibility = if (isLocked) View.GONE else View.VISIBLE
-        refreshKeywords(); refreshList()
+        DebugLog.d("MemoActivity.onResume locked=$isLocked")
+        // 登録した単語を入力する機能は、いったん無効にしている（行ごと隠す）
+        (keywordContainer.parent.parent as View).visibility = View.GONE
+        refreshList()
 
         // Check for updates (only when unlocked)
         if (!isLocked) {
@@ -136,28 +140,38 @@ class MemoActivity : AppCompatActivity() {
 
     // 音声入力: 認識した文を入力欄のカーソル位置に入れる（保存はユーザーが押す）
     private fun startVoice() {
+        DebugLog.d("voice: start")
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             // ロック画面では許可のダイアログを出せないので、アプリの画面で許可してもらう
+            DebugLog.d("voice: no RECORD_AUDIO permission")
             voiceStatus.text = getString(R.string.voice_no_permission)
             return
         }
         if (!SpeechRecognizer.isRecognitionAvailable(this)) {
+            DebugLog.d("voice: recognition not available")
             voiceStatus.text = getString(R.string.voice_unavailable)
             return
         }
         recognizer?.destroy()
         val r = SpeechRecognizer.createSpeechRecognizer(this)
         r.setRecognitionListener(object : RecognitionListener {
-            override fun onReadyForSpeech(params: Bundle?) { voiceStatus.text = getString(R.string.voice_listening) }
+            override fun onReadyForSpeech(params: Bundle?) {
+                DebugLog.d("voice: ready")
+                voiceStatus.text = getString(R.string.voice_listening)
+            }
             override fun onPartialResults(partialResults: Bundle?) {
                 partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.let { voiceStatus.text = it }
             }
             override fun onResults(results: Bundle?) {
                 val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
+                DebugLog.d("voice: result len=${text?.length ?: 0}")
                 voiceStatus.text = ""
                 if (!text.isNullOrEmpty()) insertText(text)
             }
-            override fun onError(error: Int) { voiceStatus.text = getString(R.string.voice_error, errorName(error)) }
+            override fun onError(error: Int) {
+                DebugLog.d("voice: error ${errorName(error)}")
+                voiceStatus.text = getString(R.string.voice_error, errorName(error))
+            }
             override fun onBeginningOfSpeech() {}
             override fun onRmsChanged(rmsdB: Float) {}
             override fun onBufferReceived(buffer: ByteArray?) {}

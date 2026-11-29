@@ -38,4 +38,8 @@
     <string name="voice_unavailable">音声認識が使えません</string>
     <string name="voice_error">認識エラー: %s</string>
     <string name="copied_all">%d件のメモをコピーしました</string>
+    <string name="btn_copy_log">デバッグログをコピー</string>
+    <string name="btn_clear_log">ログを消去</string>
+    <string name="log_copied">デバッグログをコピーしました</string>
+    <string name="log_cleared">デバッグログを消去しました</string>
 </resources>
