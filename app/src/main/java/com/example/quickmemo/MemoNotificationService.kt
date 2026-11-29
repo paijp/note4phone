@@ -138,7 +138,10 @@ class MemoNotificationService : Service() {
 
             val remoteViews = RemoteViews(context.packageName, R.layout.notification_memo)
             remoteViews.setTextViewText(R.id.notifText, text)
-            remoteViews.setOnClickPendingIntent(R.id.notifRoot, openPI)
+            // 独自レイアウトの中のボタン扱い（setOnClickPendingIntent）にすると、ロック画面では
+            // 必ずロック解除を求められる。通知そのもののタップ（setContentIntent）にすれば、
+            // ロック画面の上に出せる画面はロック解除なしで開く
+
 
             return NotificationCompat.Builder(context, CHANNEL_ID)
                 .setSmallIcon(createDateIcon())
